@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+/* GT3 Spec Design System - Fonts loaded via next/font in layout.tsx */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Colors */
+  --background: #0F0F0F;
+  --background-elevated: #1A1A1A;
+  --background-card: #141414;
+  --foreground: #F0F0F0;
+  --foreground-muted: #A0A0A0;
+
+  /* Brand Colors */
+  --shark-blue: #3461D2;
+  --shark-blue-hover: #4573E8;
+  --silver: #C0C0C0;
+  --guards-red: #D23434;
+
+  /* Gradients */
+  --gradient-dark: linear-gradient(180deg, #0F0F0F 0%, #1A1A1A 100%);
+  --gradient-card: linear-gradient(135deg, #1A1A1A 0%, #141414 100%);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-background-card: var(--background-card);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-shark-blue: var(--shark-blue);
+  --color-shark-blue-hover: var(--shark-blue-hover);
+  --color-silver: var(--silver);
+  --color-guards-red: var(--guards-red);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: 'Chakra Petch', 'JetBrains Mono', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Selection styling */
+::selection {
+  background: var(--shark-blue);
+  color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--background-elevated);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--silver);
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--shark-blue);
+  outline-offset: 2px;
+}
+
+/* Utility classes for the design system */
+.font-display {
+  font-family: 'Chakra Petch', 'JetBrains Mono', monospace;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--foreground) 0%, var(--silver) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-dark {
+  background: var(--gradient-dark);
+}
+
+.bg-gradient-card {
+  background: var(--gradient-card);
+}
+
+/* Button hover effects */
+.btn-primary {
+  background: var(--shark-blue);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--shark-blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(52, 97, 210, 0.3);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtle animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.6s ease forwards;
+}
+
+/* Stagger animation delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
